@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bsp1j4lnf4c4o"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wvhbo"]
+lifetime_randomness = 0.67
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+radial_accel_min = 19.939997
+radial_accel_max = 46.92
+
+[node name="DivergentEffects" type="GPUParticles2D" unique_id=553579312]
+amount = 50
+lifetime = 0.37
+process_material = SubResource("ParticleProcessMaterial_wvhbo")

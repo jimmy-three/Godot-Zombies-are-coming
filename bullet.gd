@@ -9,6 +9,17 @@ var bullet_type = "normal"
 var RayQuery = true
 var is_exploding = false
 var explosion_alpha = 0.0
+var current_state:State = State.Normal
+
+enum State{
+	Normal,
+	Fire
+}
+
+var state_effect = {
+	State.Normal : func():pass,
+	State.Fire : func():pass
+}
 
 func _ready() -> void:
 	reset()
@@ -21,6 +32,10 @@ func reset():
 	if bullet_type == "shell":
 		scale = Vector2(1.3, 1.5)
 		$CollisionShape2D.scale = Vector2(1.3, 1.5)
+	match current_state:
+		State.Fire:
+			damage *= 2
+			$AnimatedSprite2D.self_modulate = Color(1.0, 0.706, 1.0, 1.0)
 
 func fly(delta):
 	position += direction * speed * delta

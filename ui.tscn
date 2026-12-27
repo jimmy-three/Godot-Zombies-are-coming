@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0qq3c2g1b7bd" path="res://ui.gd" id="1_m6e0p"]
 [ext_resource type="Texture2D" uid="uid://fx2t6hpwdak8" path="res://resources/伤害提升图标.png" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://bgna4mqdkgbu0" path="res://resources/红心.png" id="2_v8jk5"]
 [ext_resource type="Texture2D" uid="uid://hsxhnpk78rcd" path="res://resources/射速提升图标.png" id="3_nltto"]
 [ext_resource type="Texture2D" uid="uid://dmvn6ycobmj4i" path="res://resources/击退提升图标.png" id="4_ibotj"]
 [ext_resource type="Texture2D" uid="uid://clfybxxb3vjl0" path="res://resources/速度提升图标.png" id="5_e2l4f"]
@@ -23,6 +24,14 @@
 [ext_resource type="Texture2D" uid="uid://ds3laetvqxg1" path="res://resources/夯大力饮料.png" id="21_ndy3v"]
 [ext_resource type="Texture2D" uid="uid://bibdujpl3v8g0" path="res://resources/移动按钮.png" id="22_ndy3v"]
 [ext_resource type="Texture2D" uid="uid://bpuh18jd6ie13" path="res://resources/移动按钮_按下.png" id="23_x2s2p"]
+[ext_resource type="Shader" uid="uid://cyxmphrcs3qlw" path="res://atmosphere.tres" id="25_cka8k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abi3o"]
+bg_color = Color(1, 0.1882353, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sosvr"]
 corner_radius_top_left = 10
@@ -94,23 +103,44 @@ load_path = "res://.godot/imported/绷带.png-56de77761ddeb92c91515a701458d002.c
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v463t"]
 size = Vector2(100, 100)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8jk5"]
+bg_color = Color(0.85171723, 0.5083836, 0, 0.14509805)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cka8k"]
+bg_color = Color(1.0044124, 0.87130994, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v8jk5"]
+shader = ExtResource("25_cka8k")
+shader_parameter/opacity = 0.0
+
 [node name="UI" type="CanvasLayer" unique_id=1348119941]
 script = ExtResource("1_m6e0p")
 
 [node name="FPS" type="Label" parent="." unique_id=1704509605]
-offset_left = 4.0
-offset_top = 629.0
-offset_right = 76.0
-offset_bottom = 669.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -20.0
+offset_right = 72.0
+grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "FPS"
 
 [node name="Coin" type="Label" parent="." unique_id=159973977]
-offset_left = 360.0
-offset_top = -3.0
-offset_right = 517.0
-offset_bottom = 39.0
+offset_left = 196.0
+offset_top = -2.0
+offset_right = 353.0
+offset_bottom = 40.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 9
 theme_override_font_sizes/font_size = 28
@@ -126,15 +156,32 @@ theme_override_constants/outline_size = 9
 theme_override_font_sizes/font_size = 28
 text = "难度:100"
 
-[node name="Life" type="Label" parent="." unique_id=1093881295]
-offset_left = 193.0
-offset_top = -2.0
-offset_right = 335.0
-offset_bottom = 40.0
+[node name="LifeBar" type="ProgressBar" parent="." unique_id=871665428]
+offset_left = 43.0
+offset_top = 78.0
+offset_right = 260.0
+offset_bottom = 112.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_abi3o")
+value = 100.0
+show_percentage = false
+
+[node name="CenterContainer" type="CenterContainer" parent="LifeBar" unique_id=186023732]
+layout_mode = 0
+offset_left = 28.0
+offset_right = 183.0
+offset_bottom = 33.0
+
+[node name="Life" type="Label" parent="LifeBar/CenterContainer" unique_id=1093881295]
+layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 9
-theme_override_font_sizes/font_size = 28
-text = "血量:10000"
+theme_override_font_sizes/font_size = 18
+text = "100"
+
+[node name="Sprite2D" type="Sprite2D" parent="LifeBar" unique_id=1898123164]
+position = Vector2(-20, 17)
+scale = Vector2(0.06933595, 0.066779785)
+texture = ExtResource("2_v8jk5")
 
 [node name="LeftBullet" type="Label" parent="." unique_id=1448319274]
 offset_left = 6.0
@@ -208,6 +255,7 @@ theme_override_constants/icon_max_width = 50
 icon = ExtResource("21_gxnlh")
 
 [node name="PauseMenu" type="Panel" parent="." unique_id=222984254]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -892,9 +940,53 @@ texture_normal = SubResource("CompressedTexture2D_w05v2")
 shape = SubResource("RectangleShape2D_v463t")
 action = "use_props"
 
+[node name="SupplyProgressBar" type="ProgressBar" parent="." unique_id=1797207381]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -33.0
+offset_right = 254.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_auto_translate_mode = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_v8jk5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cka8k")
+step = 0.001
+show_percentage = false
+
+[node name="Label" type="Label" parent="SupplyProgressBar" unique_id=103574227]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "100/100"
+
+[node name="Atmosphere" type="ColorRect" parent="." unique_id=1891149831]
+material = SubResource("ShaderMaterial_v8jk5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="pressed" from="PropSwitchPanel/SwitchBandage" to="." method="_on_switch_bandage_pressed"]
 [connection signal="pressed" from="PropSwitchPanel/SwitchEnergyDrinks" to="." method="_on_switch_energy_drinks_pressed"]
-[connection signal="pressed" from="PropSwitchPanel/SwitchTurrut" to="." method="_on_switch_turrut_pressed"]
+[connection signal="pressed" from="PropSwitchPanel/SwitchTurrut" to="." method="_on_switch_turret_pressed"]
 [connection signal="pressed" from="PropSwitchPanel/SwitchGeneTargetedBomb" to="." method="_on_switch_gene_targeted_bomb_pressed"]
 [connection signal="value_changed" from="PauseMenu/Sensitivity/SensitivitySlider" to="." method="_on_sensitivity_slider_value_changed"]
 [connection signal="toggled" from="PauseMenu/LaserSight/LaserCheckBox" to="." method="_on_laser_check_box_toggled"]
@@ -916,7 +1008,7 @@ action = "use_props"
 [connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/Bandage" to="." method="_on_bandage_pressed"]
 [connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/EneygyDrinks" to="." method="_on_eneygy_drinks_pressed"]
 [connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/Precise" to="." method="_on_precise_pressed"]
-[connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/Turrut" to="." method="_on_turrut_pressed"]
+[connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/Turrut" to="." method="_on_turret_pressed"]
 [connection signal="pressed" from="PauseMenu/ScrollContainer/GoodsList/Prop/GeneTargetedBomb" to="." method="_on_gene_targeted_bomb_pressed"]
 [connection signal="pressed" from="PauseMenu/Quit" to="." method="_on_quit_pressed"]
 [connection signal="item_selected" from="PauseMenu/Language/LanguageOption" to="." method="_on_language_option_item_selected"]

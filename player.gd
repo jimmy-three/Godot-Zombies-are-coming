@@ -1,5 +1,5 @@
 extends CharacterBody2D
-@export var life = 100 
+@export var life = 100
 @export var speed = 200 #移动速度
 var speed_multiplier = 1 #移动速度倍率
 var shoot_time_reduction = 1 #增益攻击间隔
@@ -18,6 +18,7 @@ func _ready() -> void:
 	$gun.play("pistol1")
 	add_to_group("player")
 	$"../UI/LeftBullet".text = tr("LEFTBULLETS").format({"name" : Global.bullet_translation[needed_bullet],"num" : Global.get(needed_bullet)})
+	#$"gun/GPUParticles2D".modulate = Color(3.0, 1.2, 1.0, 0.8)
 
 func _process(delta: float) -> void:
 	#速度倍率调整
@@ -63,15 +64,21 @@ func walk(delta):
 	elif Global.player_move_type == 2:
 		var mouse_pos = get_global_mouse_position()
 		look_at(mouse_pos)
+	elif Global.player_move_type == 3:
+		var enemy = Global.get_nearest_zombie(global_position)
+		if enemy:
+			var target_angle = (enemy.global_position - global_position).angle()
+			rotation = lerp_angle(rotation, target_angle, 60 * delta)
 
-func shoot():
+func shoot(state = "Normal"):
 	$gun.play(gun_type + str(Global.weapon[gun_type][0]))
 	randomizer.randomize()
 	#音效
-	var ShootSound = get_node("ShootSound" + str(Global.shoot_sound_index))
-	ShootSound.stream = Global.weapon[gun_type][8]
+	var ShootSound = $ShootSound
+	if ShootSound.stream != Global.weapon[gun_type][8]:
+		ShootSound.stream = Global.weapon[gun_type][8]
 	ShootSound.play()
-	Global.shoot_sound_index = (Global.shoot_sound_index + 1) % 6
+	
 	for i in range(Global.weapon[gun_type][6]):
 		var bullet = BulletPool.get_bullet(Global.weapon[gun_type][1] + shoot_damage_up)
 		var offset = deg_to_rad(randomizer.randf_range(-Global.weapon[gun_type][5], Global.weapon[gun_type][5]))
@@ -80,7 +87,8 @@ func shoot():
 		bullet.global_position = $gun.global_position
 		bullet.speed = Global.weapon[gun_type][4]
 		bullet.repel = Global.weapon[gun_type][3] + repel_up
-		bullet._ready()
+		bullet.current_state = bullet.State[state]
+		bullet.reset()
 		Global.Bullet_list.append(bullet)
 	can_shoot = false
 	$ShootTimer.start(max(Global.weapon[gun_type][2] * shoot_time_reduction, 0.02) * (1 + 0.5 * int(Global.using_props)))
@@ -98,13 +106,47 @@ func gun_positioning():
 		gun_distance -= 0.5
 
 func take_damage(damage):
-	life -= damage
+	if Global.coin_effect and Global.coin >= damage * 10:
+		Global.coin -= damage * 10
+		Global.change_atmosphere(Color.GOLD, 0.1)
+	elif life - damage <= 0 and Global.coin_buffer > 0 and (damage - life + 1) * 10 <= Global.coin:
+		var coin_effect_timer = Timer.new()
+		coin_effect_timer.one_shot = true
+		coin_effect_timer.wait_time = 40
+		add_child(coin_effect_timer)
+		coin_effect_timer.start()
+		coin_effect_timer.timeout.connect(
+			func():
+				Global.coin_effect = false
+				Global.supply["coin_buffer"] = [
+					preload("res://resources/金币缓冲器图标.png"),
+					"金币缓冲器",
+					"当你的生命低于10%时，你会进入持续40秒的“金币缓冲”状态：受到伤害时，你优先消耗金币而非生命（10金币=1生命）",
+					5,
+					func():Global.coin_buffer += 1,
+					1],
+			)
+		Global.coin -= (damage - life + 1) * 10
+		life = 1
+		Global.coin_effect = true
+		Global.coin_buffer -= 1
+	else:
+		life -= damage
 
 func check_shoot(ammo_key : String):
 	if Global.get(ammo_key) > 0:
 		if can_shoot:
-			shoot()
+			shoot(Global.equiped_bullet)
 			Global.set(ammo_key, Global.get(ammo_key) - 1)
 	elif $BulletTipTimer.time_left == 0:
 		Global.show_tip(tr("NOTENOUGHBULLETS"))
 		$BulletTipTimer.start(0.5)
+
+func facing_enemies_effect():
+	var original_type = 2
+	$FacingEnemiesEffectTimer.start(30)
+	if Global.player_move_type != 3:
+		original_type = Global.player_move_type
+		Global.player_move_type = 3
+	await $FacingEnemiesEffectTimer.timeout 
+	Global.player_move_type = original_type

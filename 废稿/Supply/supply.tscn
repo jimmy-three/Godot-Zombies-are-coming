@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://da74jox8pkuhx"]
+
+[ext_resource type="Script" uid="uid://d4lxxp8jv3nk4" path="res://supply.gd" id="1_3vwuo"]
+[ext_resource type="Texture2D" uid="uid://ck7wv1cq27g1n" path="res://resources/炸药桶.png" id="1_spg1g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+size = Vector2(39, 51)
+
+[node name="Supply" type="Area2D" unique_id=742061525]
+script = ExtResource("1_3vwuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1809232276]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_wvhbo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=181420043]
+texture = ExtResource("1_spg1g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

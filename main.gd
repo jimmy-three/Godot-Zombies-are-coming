@@ -1,10 +1,12 @@
 extends Node2D
 
 @onready var grass_field = $GrassField
-var turrut_scene = preload("res://turrut.tscn") 
+var turret_scene = preload("res://turret.tscn") 
 var gene_targeted_bomb_scene = preload("res://gene_targeted_bomb.tscn") 
+var supply_tip_scene = preload("res://supply_tip.tscn")
 var player
 var randomizer = RandomNumberGenerator.new()
+
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(randomizer.randf_range(0.275, 0.314), randomizer.randf_range(0.275, 0.314), randomizer.randf_range(0.275, 0.314), 1.0))
@@ -20,7 +22,7 @@ func _process(_delta : float) -> void:
 	use_props()
 	auto_bullet_buying()
 	$UI/Difficulty.text = tr("DIFFICULTY") + str(Global.difficulty)
-	$UI/Life.text = tr("LIFE") + str(player.life)
+	Global.life_update()
 	$UI/Coin.text = tr("COIN") + str(Global.coin)
 	$UI/FPS.text = "FPS:" + str(Engine.get_frames_per_second())
 	$UI/LeftBullet.text = tr("LEFTBULLETS").format({"name" : Global.bullet_translation[player.needed_bullet],"num" : Global.get(player.needed_bullet)})
@@ -31,6 +33,14 @@ func _process(_delta : float) -> void:
 		$UI/DeathTip/CenterContainer/Difficulty.text = tr("TODIFFICULTY") % Global.difficulty
 		var tree = get_tree()
 		tree.paused = true
+
+func _physics_process(delta: float) -> void:
+	Global.supply_progress += delta * 0.01 * $UI/SupplyProgressBar.max_value
+	$UI/SupplyProgressBar.value = lerp($UI/SupplyProgressBar.value, Global.supply_progress, 0.1)
+	$UI/SupplyProgressBar/Label.text = str(int(Global.supply_progress)) + "/" + str(int($UI/SupplyProgressBar.max_value))
+	if $UI/SupplyProgressBar.value >= $UI/SupplyProgressBar.max_value:
+		get_supply(3)
+		await get_tree().process_frame
 
 func fill_grass():
 	var grass_filler = grass_field.multimesh
@@ -49,7 +59,7 @@ func _on_zombie_spawn_timer_timeout() -> void: #僵尸生成
 	var zombie = ZombiePool.get_zombie()
 	if zombie:
 		var type = 2
-		if Global.difficulty <= 30 or randi() % 100 > 30:
+		if Global.difficulty <= 60 or randf() < 0.8:
 			type = 2 * (randi() % 3 + 1)
 		else:
 			type = 2 * (randi() % 4 + 1)
@@ -61,8 +71,6 @@ func _on_zombie_spawn_timer_timeout() -> void: #僵尸生成
 			Global.BossSpawn = false
 		Global.Zombie_list.append(zombie)
 		zombie.reset()
-		if Global.Zombie_list.size() > 0:
-			print("僵尸生成: type=", zombie.type, " radius=", zombie.get_node("CollisionShape2D").shape.radius, " life=", zombie.life)
 		Global.zombie_spawn_interval = 3.5 - 0.035 * Global.difficulty if Global.difficulty < 100 else 0.1
 		$ZombieSpawnTimer.start(Global.zombie_spawn_interval)
 
@@ -112,14 +120,14 @@ func use_props():
 				$UI/PropsProgressBar.visible = false
 				Global.energy_drinks -= 1
 				Global.using_props = false
-			"turrut":
-				if Global.turrut <= 0:
+			"turret":
+				if Global.turret <= 0:
 						Global.show_tip(tr("NOTENOUGHTURRUTS"))
 						return
-				var turrut = turrut_scene.instantiate()
-				turrut.global_position = player.global_position + Vector2.RIGHT.rotated(player.rotation) * 30
-				add_child(turrut)
-				Global.turrut -= 1
+				var turret = turret_scene.instantiate()
+				turret.global_position = player.global_position + Vector2.RIGHT.rotated(player.rotation) * 30
+				add_child(turret)
+				Global.turret -= 1
 				Global.show_tip(tr("TURRUTPLACED"))
 			"gene_targeted_bomb":
 				if Global.gene_targeted_bomb <= 0:
@@ -159,3 +167,16 @@ func _on_walking_range_body_entered(body: Node2D) -> void:
 func retry():
 	Global.SpawnPath = $player/SpawnPath
 	Global.pathFollow2D = $player/SpawnPath/PathFollow2D
+
+func get_supply(tip_num):
+	get_tree().paused = true
+	Global.pause_permit = false
+	#创建补给提示
+	var tip
+	for i in range(tip_num):
+		tip = supply_tip_scene.instantiate()
+		tip.position = Vector2(Global.window_size.x / (tip_num+1) * (i+1) - tip.size.x / 2, -Global.window_size.y)
+		tip.name = "SupplyTip"+str(i)
+		tip.tip_num = tip_num
+		$UI.add_child(tip)
+	

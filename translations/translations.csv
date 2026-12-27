@@ -65,8 +65,8 @@ GATLIN2,狂暴加特林,Raging Gatling,バーサークガトリング
 GATLIN2INTRODUCTION,每次额外发射一发子弹，且射速提升,Fires an extra bullet per shot and has faster fire rate,毎回追加で1発の弾を発射し、射速も向上する
 PRECISE2,精准射击,Precision Shooting,精密射撃
 PRECISE2INTRODUCTION,你的角色将面向鼠标,Your character will face the mouse cursor,あなたのキャラクターはマウスに向かいます
-SHOTGUN2, , , 
-SHOTGUN2INTRODUCTION, , , 
+SHOTGUN2,全向散弹枪,Omni-Shotgun,全方向ショットガン
+SHOTGUN2INTRODUCTION,你的散弹枪将可以打到除身后的所有地方，增加单次射击的子弹量，但减少射速, "Your shotgun will be able to hit everywhere except behind you, increasing the number of bullets per shot but reducing the firing rate", あなたのショットガンは背後を除くすべての場所に当たることができ、1回の射撃あたりの弾丸数を増やしますが、射撃速度は低下します 
 SNIPERGUN2, , , 
 SNIPERGUN2INTRODUCTION, , , 
 NOTENOUGHBANDAGE,绷带数量不足,Insufficient bandages,包帯が不足しています
@@ -82,7 +82,8 @@ NOTENOUGHBULLETS,子弹不足,Insufficient bullets,弾が足りない
 STARTGAME,开始游戏,Start Game,スタート
 CURRENTLANGUAGE,当前语言：中文,Current Language:English,現在の言語：日本語
 NOCOMMERCIAL,请勿用于商业用途或擅自打包上传,Not for commercial use or unauthorized redistribution,商用利用・再配布はご遠慮ください
-GAMEINSTRUCTION,玩法说明,Instructions,やり方
+GAMEINSTRUCTION,玩法说明,Instruction,やり方
 INSTRUCTIONCONTEXT,使用WASD移动你的角色，点击空格以射击，使用左右方向键以转向(或者在商店中购买面向鼠标道具)\n\n按下TAB进入商店与设置界面(包括语言选项)，再次按下TAB以返回\n\n长按Q键以选择装备的道具，按下E键以使用您装备的道具\n\n按下数字键(1~5)以切换武器,Move your character with WASD. Press SPACE to shoot. Use the LEFT/RIGHT arrow keys to turn (or buy mouse-aimed items in the shop)\n\nPress TAB to open the shop and settings (including language options). Press TAB again to return\n\nHold Q to select an equipped item. Press E to use your equipped item\n\nPress number keys (1~5) to switch weapons,WASDでキャラクターを移動します。SPACEで射撃します。左右の矢印キーで方向転換します（またはショップでマウス方向アイテムを購入可能）\n\nTABでショップと設定（言語オプション含む）を開きます。もう一度TABで戻ります\n\nQキー長押しで装備アイテムを選択します。Eキーで装備中のアイテムを使用します\n\n数字キー（1〜5）で武器を切り替えます
 QUIT,退出游戏,Quit,終了
 SWITCHPROP,切换道具,Switch\nprop,道具\nをかえる
+DAMAGEDISPLAY,开启伤害跳字,Dmg display,ダメージ表示

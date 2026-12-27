@@ -4,21 +4,24 @@ var randomizer = RandomNumberGenerator.new()
 var speed = 100
 var life = 100
 var type = 1
-#[名字，速度, 血量, 碰撞箱半径, 获得金币（±20%），伤害],奇数为普通，偶数为boss
-var type_dictionary = {1 : ["normal", 100, 100, 10, 10, 1], 
-2 : ["normal boss", 50, 1800, 30, 200, 2], 
-3 : ["scout", 150, 75, 10, 7, 1], 
-4 : ["scout boss", 100, 1000, 30, 180, 2], 
-5 : ["soldier", 60, 160, 10, 12, 1], 
-6 : ["soldier boss", 30, 3000, 30, 260, 2],
-7 : ["robot", 110, 110, 10, 20, 1],
-8 : ["robot boss", 50, 2100, 30, 315, 2]}  
+#[名字，速度, 血量, 碰撞箱半径, 获得金币（±20%），伤害 ,(奇数为普通，偶数为boss)，获得补给点]
+var type_dictionary = {
+1 : ["normal", 100, 100, 10, 10, 1, 5], 
+2 : ["normal boss", 50, 1800, 30, 200, 2, 50], 
+3 : ["scout", 150, 75, 10, 8, 1, 3], 
+4 : ["scout boss", 100, 1000, 30, 180, 2, 30], 
+5 : ["soldier", 60, 160, 10, 12, 1, 8], 
+6 : ["soldier boss", 30, 3000, 30, 260, 2, 50],
+7 : ["robot", 80, 110, 10, 25, 1, 10],
+8 : ["robot boss", 50, 2100, 30, 315, 2, 60]}  
 var direction = Vector2.RIGHT
 var is_moving = true
 var self_repel = 0
 var player
 var damage_text
 var damage_text_scene = preload("res://damage_text.tscn")
+
+@onready var HitSFX : Node = $HitSFX
 
 func _ready() -> void:
 	reset()
@@ -29,7 +32,7 @@ func reset():
 	$CollisionShape2D.shape = Collision
 	$AnimatedSprite2D.play(type_dictionary[type][0])
 	randomizer.randomize()
-	speed = type_dictionary[type][1] * (pow(2, Global.difficulty / 100.0))
+	speed = type_dictionary[type][1] * (pow(2, Global.difficulty / 120.0))
 	life = type_dictionary[type][2] * (pow(2, Global.difficulty / 50.0))
 
 func _process(delta: float) -> void:
@@ -53,9 +56,8 @@ func _process(delta: float) -> void:
 	#击退值减少
 	self_repel -= 5 * (3 if type % 2 == 0 else 1) if self_repel > 0 else 0
 
-func take_damage(damage, repel):
-	print("僵尸受伤，伤害：" + str(damage))
-	
+func take_damage(damage, repel, effect = func():pass):
+	effect.call()
 	if Global.damage_display:
 		if (not is_instance_valid(damage_text) or damage_text.is_queued_for_deletion()) or damage_text.get_node("ExistTimer").time_left <= 0.25:
 			damage_text = damage_text_scene.instantiate()
@@ -70,6 +72,8 @@ func take_damage(damage, repel):
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)
 	
+	HitSFX.play()
+	
 	life -= damage
 	self_repel += repel
 	if life <= 0 and visible:
@@ -81,8 +85,9 @@ func die():
 	for i in range(coins):
 		var coin = CoinPool.get_coin()
 		coin.position = position
+	#获得补给点
+	Global.supply_progress += type_dictionary[type][6]
 	#死亡
-	print("僵尸死亡: type=", type, "，life=", life, ", visible=", visible)
 	ZombiePool.return_zombie(self)
 	Global.Zombie_list.erase(self)
 

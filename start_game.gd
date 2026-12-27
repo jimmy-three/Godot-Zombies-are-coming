@@ -3,7 +3,7 @@ extends Node2D
 var language_list = ["zh_CN0", "en_US1", "ja_JP2"]
 var lang_index = 0
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -21,9 +21,13 @@ func _on_language_pressed() -> void:
 	$GameInstruction.text = tr("GAMEINSTRUCTION")
 	$GameInstruction/Panel/CenterContainer/Title.text = tr("GAMEINSTRUCTION")
 	$GameInstruction/Panel/Instruction.text = tr("INSTRUCTIONCONTEXT")
+	$Quit.text = tr("QUIT")
 
 func _on_start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://main.tscn")
 
 func _on_game_instruction_pressed() -> void:
 	$GameInstruction/Panel.visible = not $GameInstruction/Panel.visible
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pngbftbehkjf" path="res://gene_targeted_bomb.gd" id="1_eiuax"]
 [ext_resource type="Texture2D" uid="uid://la2gny42tnwg" path="res://resources/导弹.png" id="2_f1ner"]
+[ext_resource type="AudioStream" uid="uid://bunc5qhc5rmic" path="res://resources/大爆炸.wav" id="3_f1ner"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wvhbo"]
 radius = 480.0
@@ -21,3 +22,6 @@ texture = ExtResource("2_f1ner")
 position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_wvhbo")
 disabled = true
+
+[node name="ExplodeSFX" type="AudioStreamPlayer2D" parent="." unique_id=341316546]
+stream = ExtResource("3_f1ner")

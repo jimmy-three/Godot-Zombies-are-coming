@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://vimk1wp0wqxe" path="res://resources/狂暴加特林.png" id="8_ivps1"]
 [ext_resource type="Texture2D" uid="uid://iyjnbvhslgt0" path="res://resources/散弹枪.png" id="8_urp6f"]
 [ext_resource type="Texture2D" uid="uid://dseak4oknltsb" path="res://resources/狙击枪.png" id="9_bwjto"]
+[ext_resource type="Texture2D" uid="uid://b61eprdvm7x" path="res://resources/全向散弹枪.png" id="11_urp6f"]
+[ext_resource type="AudioStream" uid="uid://b14p76vybj3v1" path="res://resources/手枪射击音效.mp3" id="13_urp6f"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
 animations = [{
@@ -81,6 +83,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("11_urp6f")
+}],
+"loop": 1,
+"name": &"shotgun2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("9_bwjto")
 }],
 "loop": 1,
@@ -94,7 +104,6 @@ animations = [{
 z_index = 1
 collision_mask = 28
 script = ExtResource("1_onrkg")
-life = nan
 
 [node name="Person" type="AnimatedSprite2D" parent="." unique_id=1901977597]
 scale = Vector2(0.5, 0.5)
@@ -104,8 +113,7 @@ sprite_frames = SubResource("SpriteFrames_wvhbo")
 position = Vector2(25.999998, 0)
 scale = Vector2(0.57352936, 0.5735294)
 sprite_frames = SubResource("SpriteFrames_ifow5")
-animation = &"gatlin2"
-frame_progress = 0.110840455
+animation = &"shotgun2"
 
 [node name="Marker2D" type="Marker2D" parent="gun" unique_id=2020193506]
 position = Vector2(-6.799999, 0)
@@ -119,5 +127,12 @@ wait_time = 0.33
 [node name="BulletTipTimer" type="Timer" parent="." unique_id=1388661351]
 wait_time = 0.5
 one_shot = true
+
+[node name="FacingEnemiesEffectTimer" type="Timer" parent="." unique_id=876611786]
+one_shot = true
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1959919284]
+stream = ExtResource("13_urp6f")
+max_polyphony = 10
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

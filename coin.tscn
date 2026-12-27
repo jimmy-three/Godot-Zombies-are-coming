@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsapycbe5h48c" path="res://coin.gd" id="1_0t63x"]
 [ext_resource type="Texture2D" uid="uid://ka8bg2aahppn" path="res://resources/金币.png" id="1_d5gmh"]
+[ext_resource type="AudioStream" uid="uid://cvjfklnfb6tbb" path="res://resources/收银.wav" id="3_v7riw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
 animations = [{
@@ -17,9 +18,10 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_wvhbo"]
 radius = 4.1231055
 
-[node name="Coin" type="Area2D" unique_id=658372713]
+[node name="Coin" type="Area2D" unique_id=658372713 node_paths=PackedStringArray("collectsfx")]
 collision_layer = 16
 script = ExtResource("1_0t63x")
+collectsfx = NodePath("CollectSFX")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294289559]
 position = Vector2(1.1920929e-07, 1.1920929e-07)
@@ -30,6 +32,10 @@ sprite_frames = SubResource("SpriteFrames_wvhbo")
 shape = SubResource("CircleShape2D_wvhbo")
 
 [node name="ScatterTimer" type="Timer" parent="." unique_id=2056120600]
+
+[node name="CollectSFX" type="AudioStreamPlayer2D" parent="." unique_id=1878093548]
+stream = ExtResource("3_v7riw")
+volume_db = -1.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="ScatterTimer" to="." method="_on_scatter_timer_timeout"]

@@ -5,6 +5,8 @@ var velocity = Vector2.ZERO
 var direction = Vector2.ZERO
 var speed = 500
 var scatter_time_out = false
+@export var collectsfx : Node
+
 func _ready() -> void:
 	set_process(false)
 	reset()
@@ -19,8 +21,8 @@ func _process(delta: float) -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	if not scatter_time_out:
 		position += velocity * delta * speed
-		velocity /= 1.2
-	else:
+		velocity *= pow(1/1.2, delta * 60)
+	elif player != null:
 		direction = (player.global_position - position).normalized()
 		position += direction * delta * speed
 
@@ -31,4 +33,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		scatter_time_out = false
 		Global.coin += 2
+		collectsfx.play()
 		CoinPool.return_coin(self)

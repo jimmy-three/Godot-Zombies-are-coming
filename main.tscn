@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dclr6mmasrghq" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bq2ktp11y0fkw" path="res://ui.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://1i3l8p1abn36" path="res://resources/草.png" id="3_h2yge"]
-[ext_resource type="AudioStream" uid="uid://b14p76vybj3v1" path="res://resources/手枪射击音效.mp3" id="5_lquwl"]
 [ext_resource type="Shader" uid="uid://becgi0pqbpkfc" path="res://main.gdshader" id="6_7mycd"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_h2yge"]
@@ -52,7 +51,7 @@ texture = ExtResource("3_h2yge")
 [node name="UI" parent="." unique_id=1348119941 instance=ExtResource("3_1bvp3")]
 
 [node name="player" parent="." unique_id=4952656 instance=ExtResource("1_ig7tw")]
-life = 100
+unique_name_in_owner = true
 
 [node name="SpawnPath" type="Path2D" parent="player" unique_id=13392335]
 curve = SubResource("Curve2D_0xm2m")
@@ -61,24 +60,6 @@ curve = SubResource("Curve2D_0xm2m")
 position = Vector2(-702, -446)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1152242278]
-
-[node name="ShootSound0" type="AudioStreamPlayer2D" parent="player" unique_id=1520788850]
-stream = ExtResource("5_lquwl")
-
-[node name="ShootSound1" type="AudioStreamPlayer2D" parent="player" unique_id=2136131101]
-stream = ExtResource("5_lquwl")
-
-[node name="ShootSound2" type="AudioStreamPlayer2D" parent="player" unique_id=740412160]
-stream = ExtResource("5_lquwl")
-
-[node name="ShootSound3" type="AudioStreamPlayer2D" parent="player" unique_id=224630826]
-stream = ExtResource("5_lquwl")
-
-[node name="ShootSound4" type="AudioStreamPlayer2D" parent="player" unique_id=612475189]
-stream = ExtResource("5_lquwl")
-
-[node name="ShootSound5" type="AudioStreamPlayer2D" parent="player" unique_id=1056646466]
-stream = ExtResource("5_lquwl")
 
 [node name="WalkingRange" type="Area2D" parent="." unique_id=1371466240]
 

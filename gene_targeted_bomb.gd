@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 func explode():
 	$Sprite2D.visible = false
 	$CollisionShape2D.disabled = false
+	$ExplodeSFX.play()
 	var tween = create_tween()
 	tween.tween_property(self, "explosion_alpha", 0.0, 10)
 	await tween.finished

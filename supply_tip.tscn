@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dnn5kud56qii2"]
+
+[ext_resource type="Script" uid="uid://bweq6q354tmua" path="res://supply_tip.gd" id="1_8x6d3"]
+[ext_resource type="Texture2D" uid="uid://0uhikupilqgo" path="res://resources/已售罄.png" id="1_t43lv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2s2p"]
+bg_color = Color(1.0842435, 0.7581707, 0.29235235, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1.1530392, 0.91774505, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0.52156866, 0.46666667, 0, 0.6)
+shadow_size = 6
+
+[node name="SupplyTip" type="Panel" unique_id=657438012]
+offset_left = -86.0
+offset_top = -115.0
+offset_right = 90.0
+offset_bottom = 124.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2s2p")
+script = ExtResource("1_8x6d3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1419565429]
+position = Vector2(88, 59)
+scale = Vector2(0.72311795, 0.72311795)
+texture = ExtResource("1_t43lv")
+region_rect = Rect2(10, 10, 10, 10)
+
+[node name="Content" type="RichTextLabel" parent="." unique_id=1875868079]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 124.0
+offset_right = 162.0
+offset_bottom = 222.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+text = "111"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1610359867]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -20.5
+offset_right = 78.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CenterContainer" unique_id=773911299]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "生命提升"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

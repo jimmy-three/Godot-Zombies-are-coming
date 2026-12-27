@@ -9,21 +9,11 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	var target = get_nearest_zombie()
+	var target = Global.get_nearest_zombie(global_position)
 	if target:
 		turning(target, delta)
 		if abs(angle_difference((target.global_position - global_position).angle(), rotation)) < 0.01:
 			shoot()
-
-func get_nearest_zombie():
-	var nearest_enemy = null
-	var min_distance = INF
-	for enemy in Global.Zombie_list:
-		var distance = global_position.distance_squared_to(enemy.global_position)
-		if distance < min_distance:
-			min_distance = distance
-			nearest_enemy = enemy
-	return nearest_enemy
 
 func turning(enemy, delta):
 	var target_angle = (enemy.global_position - global_position).angle()

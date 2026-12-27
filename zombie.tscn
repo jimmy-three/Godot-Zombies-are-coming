@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c5eldsibq34jo" path="res://resources/士兵僵尸.png" id="5_jw3ev"]
 [ext_resource type="Texture2D" uid="uid://c1jwghsy1a3d2" path="res://resources/僵尸Boss·机器.png" id="5_x4h2d"]
 [ext_resource type="Texture2D" uid="uid://0co4mauopyb0" path="res://resources/僵尸Boss·士兵.png" id="6_x4h2d"]
+[ext_resource type="AudioStream" uid="uid://q5dbfvcf18la" path="res://resources/敌人受击.wav" id="10_jw3ev"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
 animations = [{
@@ -79,7 +80,7 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wvhbo"]
 
-[node name="zombie" type="Area2D" unique_id=1150782206]
+[node name="zombie" type="Area2D" unique_id=890751534]
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_x5rsa")
@@ -92,6 +93,11 @@ animation = &"robot"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141327627]
 shape = SubResource("CircleShape2D_wvhbo")
 debug_color = Color(0.99623126, 0, 0.19929612, 0.41960785)
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="." unique_id=400053056]
+stream = ExtResource("10_jw3ev")
+pitch_scale = 2.13
+max_polyphony = 6
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

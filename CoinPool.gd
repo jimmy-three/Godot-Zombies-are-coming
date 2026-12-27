@@ -9,11 +9,11 @@ func _ready() -> void:
 	for i in range(pool_size):
 		var coin = coin_scene.instantiate()
 		coin.visible = false
+		add_child(coin)
 		coin.set_process(false)
 		coin.set_physics_process(false)
 		coin.add_to_group("coins")
 		coin.get_node("CollisionShape2D").set_deferred("disabled", true)
-		add_child(coin)
 		coin_pool.append(coin)
 
 #子弹对象池代码
@@ -33,7 +33,7 @@ func get_coin():
 	coin.set_physics_process(true)
 	coin.add_to_group("coins")
 	coin.get_node("CollisionShape2D").set_deferred("disabled", false)
-	add_child(coin)	
+	add_child(coin)
 	coin_pool.append(coin)
 	return coin
 
